@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fff8f4">
+    <meta name="description" content="Mochi &amp; Mittens is a little shop for soft cat plushies, from pocket kittens to sleepy pillows.">
+    <title>Shop | Mochi &amp; Mittens</title>
+    <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <script src="/assets/js/site.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="/index.html">
+                <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 14.5 5 6.8l7 4a15 15 0 0 1 8 0l7-4-.5 7.7a8.2 8.2 0 0 1 1 3.9c0 5.1-5 8.4-11.5 8.4s-11.5-3.3-11.5-8.4a8.2 8.2 0 0 1 1-3.9Z"/><path d="M11.4 17.8v1.1m9.2-1.1v1.1M14.5 21q1.5 2 3 0m-11 1-3 .65m22-.65 3 .65"/></svg></span>
+                <span>Mochi <em>&amp;</em> Mittens</span>
+            </a>
+            <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+                                    <a href="/index.html">Home</a>
+                                    <a href="/shop.html" aria-current="page">Shop</a>
+                                    <a href="/about.html">About</a>
+                                    <a href="/blog.html">Journal</a>
+                                    <a href="/contact.html">Contact</a>
+            </nav>
+            <div class="header-actions">
+                <a class="bag-link" href="/shop.html#cart">
+                    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1 12H4zM9 10V6a3 3 0 0 1 6 0v4"/></svg>
+                    <span>Cart</span><span data-cart-count>0</span>
+                </a>
+                <button class="menu-toggle" type="button" data-menu-toggle aria-controls="main-nav" aria-expanded="false" aria-label="Toggle menu">
+                    <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+    <div class="sr-only" data-cart-status role="status"></div>
+    <main id="main">
+
+<section class="page-head container">
+    <p class="eyebrow">The plush shop</p>
+    <h1>Find your new cuddle buddy.</h1>
+    <p>From pocket-sized kittens to sleepy lap cats, meet the whole plush family.</p>
+</section>
+
+<section class="container shop-layout" data-shop aria-label="Shop cat plushies">
+    <div class="shop-main">
+        <form class="shop-tools" data-shop-filters method="get" action="/shop.html" role="search" aria-label="Filter plushies">
+            <div class="field">
+                <label for="plush-search">Search plushies</label>
+                <input type="search" id="plush-search" name="q" value=""
+                       placeholder="Try Mochi or sleepy" maxlength="80">
+            </div>
+            <div class="field">
+                <label for="plush-category">Category</label>
+                <select id="plush-category" name="category">
+                    <option value="">All cats</option>
+                                            <option value="1"
+                            >
+                            Pocket Kittens                        </option>
+                                            <option value="2"
+                            >
+                            Cuddle Cats                        </option>
+                                            <option value="3"
+                            >
+                            Sleepy Cats                        </option>
+                                    </select>
+            </div>
+            <div class="field">
+                <label for="plush-sort">Sort by</label>
+                <select id="plush-sort" name="sort">
+                    <option value="featured">Featured</option>
+                    <option value="price-low">Price, low to high</option>
+                    <option value="price-high">Price, high to low</option>
+                    <option value="name">Name, A to Z</option>
+                </select>
+            </div>
+            <button class="text-button shop-reset" type="reset">Reset filters</button>
+            <noscript><button class="button secondary" type="submit">Apply filters</button></noscript>
+        </form>
+
+        <p class="shop-results muted" data-shop-results role="status">
+            12 plushies        </p>
+
+        <div class="product-grid" data-product-grid>
+                            <article class="card product-card" data-shop-product
+                         data-product-id="1"
+                         data-name="Mochi"
+                         data-category="1"
+                         data-price="1490.00"
+                         data-stock="18"
+                         >
+                    <img class="product-photo" src="/assets/images/mochi.webp" alt="Mochi cat plushie"
+                         width="512" height="512" loading="lazy" decoding="async">
+                    <div class="product-info">
+                        <p class="product-category">Pocket Kittens</p>
+                        <h2>Mochi</h2>
+                        <p class="product-description">A round cream kitten with strawberry-pink cheeks. At 16 cm tall, Mochi sits neatly on a crowded desk or beside a row of books.</p>
+                        <div class="product-footer">
+                            <p class="product-price">Rs. 1,490.00</p>
+                            <button class="button primary" type="button" data-add-to-cart
+                                    aria-label="Add to cart: Mochi">
+                                Add to cart                            </button>
+                        </div>
+                    </div>
+                </article>
+                            <article class="card product-card" data-shop-product
+                         data-product-id="2"
+                         data-name="Cinnamon"
+                         data-category="1"
+                         data-price="1590.00"
+                         data-stock="14"
+                         >
+                    <img class="product-photo" src="/assets/images/cinnamon.webp" alt="Cinnamon cat plushie"
+                         width="512" height="512" loading="lazy" decoding="async">
+                    <div class="product-info">
+                        <p class="product-category">Pocket Kittens</p>
+                        <h2>Cinnamon</h2>
+                        <p class="product-description">A cinnamon-orange pocket tabby with embroidered stripes and a softly curled tail. At 16 cm tall, it is just right for a bookshelf.</p>
+                        <div class="product-footer">
+                            <p class="product-price">Rs. 1,590.00</p>
+                            <button class="button primary" type="button" data-add-to-cart
+                                    aria-label="Add to cart: Cinnamon">
+                                Add to cart                            </button>
+                        </div>
+                    </div>
+                </article>
+                            <article class="card product-card" data-shop-product
+                         data-product-id="5"
+                         data-name="Mittens"
+                         data-category="2"
+                         data-price="2290.00"
+                         data-stock="12"
+                         >
+                    <img class="product-photo" src="/assets/images/mittens.webp" alt="Mittens cat plushie"
+                         width="512" height="512" loading="lazy" decoding="async">
+                    <div class="product-info">
+                        <p class="product-category">Cuddle Cats</p>
+                        <h2>Mittens</h2>
+                        <p class="product-description">A round 23 cm calico cat with blush-pink fur, vanilla patches, and peach-colored paws.</p>
+                        <div class="product-footer">
+                            <p class="product-price">Rs. 2,290.00</p>
+                            <button class="button primary" type="button" data-add-to-cart
+                                    aria-label="Add to cart: Mittens">
+                                Add to cart                            </button>
+                        </div>
+                    </div>
+                </article>
+                            <article class="card product-card" data-shop-product
+                         data-product-id="9"
+                         data-name="Cloud"
+                         data-category="3"
+                         data-price="2590.00"
+                         data-stock="9"
+                         >
+                    <img class="product-photo" src="/assets/images/cloud.webp" alt="Cloud cat plushie"
+                         width="512" height="512" loading="lazy" decoding="async">
+                    <div class="product-info">
+                        <p class="product-category">Sleepy Cats</p>
+                        <h2>Cloud</h2>
+                        <p class="product-description">A little cloud-white cat curled into a sleepy crescent. Its 30 cm body is a soft companion for reading time.</p>
+                        <div class="product-footer">
+                            <p class="product-price">Rs. 2,590.00</p>
+                            <button class="button primary" type="button" data-add-to-cart
+                                    aria-label="Add to cart: Cloud">
+                                Add to cart                            </button>
+                        </div>
+                    </div>
+                </article>
+                            <article class="card product-card" data-shop-product
+                         data-product-id="3"
+                         data-name="Pip"
+                         data-category="1"
+                         data-price="1290.00"
+                         data-stock="20"
+                         >
+                    <img class="product-photo" src="/assets/images/pip.webp" alt="Pip cat plushie"
+                         width="512" height="512" loading="lazy" decoding="async">
+                    <div class="product-info">
+                        <p class="product-category">Pocket Kittens</p>
+                        <h2>Pip</h2>
+                        <p class="product-description">A tiny grey kitten with cream paws and an embroidered smile. Pip is 14 cm tall and makes a sweet little gift.</p>
+                        <div class="product-footer">
+                            <p class="product-price">Rs. 1,290.00</p>
+                            <button class="button primary" type="button" data-add-to-cart
+                                    aria-label="Add to cart: Pip">
+                                Add to cart                            </button>
+                        </div>
+                    </div>
+                </article>
+                            <article class="card product-card" data-shop-product
+                         data-product-id="4"
+                         data-name="Taro"
+                         data-category="1"
+                         data-price="1690.00"
+                         data-stock="11"
+                         >
+                    <img class="product-photo" src="/assets/images/taro.webp" alt="Taro cat plushie"
+                         width="512" height="512" loading="lazy" decoding="async">
+                    <div class="product-info">
+                        <p class="product-category">Pocket Kittens</p>
+                        <h2>Taro</h2>
+                        <p class="product-description">A dusty lilac pocket cat with a white muzzle and tiny pink paw pads. Taro sits upright at 16 cm tall.</p>
+                        <div class="product-footer">
+                            <p class="product-price">Rs. 1,690.00</p>
+                            <button class="button primary" type="button" data-add-to-cart
+                                    aria-label="Add to cart: Taro">
+                                Add to cart                            </button>
+                        </div>
+                    </div>
+                </article>
+                            <article class="card product-card" data-shop-product
+                         data-product-id="6"
+                         data-name="Biscuit"
+                         data-category="2"
+                         data-price="2190.00"
+                         data-stock="19"
+                         >
+                    <img class="product-photo" src="/assets/images/biscuit.webp" alt="Biscuit cat plushie"
+                         width="512" height="512" loading="lazy" decoding="async">
+                    <div class="product-info">
+                        <p class="product-category">Cuddle Cats</p>
+                        <h2>Biscuit</h2>
+                        <p class="product-description">A honey-colored cuddle tabby with a round cream belly and wide embroidered paws. Biscuit sits 24 cm tall.</p>
+                        <div class="product-footer">
+                            <p class="product-price">Rs. 2,190.00</p>
+                            <button class="button primary" type="button" data-add-to-cart
+                                    aria-label="Add to cart: Biscuit">
+                                Add to cart                            </button>
+                        </div>
+                    </div>
+                </article>
+                            <article class="card product-card" data-shop-product
+                         data-product-id="7"
+                         data-name="Pebble"
+                         data-category="2"
+                         data-price="2190.00"
+                         data-stock="17"
+                         >
+                    <img class="product-photo" src="/assets/images/pebble.webp" alt="Pebble cat plushie"
+                         width="512" height="512" loading="lazy" decoding="async">
+                    <div class="product-info">
+                        <p class="product-category">Cuddle Cats</p>
+                        <h2>Pebble</h2>
+                        <p class="product-description">A plump grey and white cat with pale cheeks and a soft cream belly. At 23 cm tall, Pebble is easy to tuck beside a pillow.</p>
+                        <div class="product-footer">
+                            <p class="product-price">Rs. 2,190.00</p>
+                            <button class="button primary" type="button" data-add-to-cart
+                                    aria-label="Add to cart: Pebble">
+                                Add to cart                            </button>
+                        </div>
+                    </div>
+                </article>
+                            <article class="card product-card" data-shop-product
+                         data-product-id="8"
+                         data-name="Nori"
+                         data-category="2"
+                         data-price="2390.00"
+                         data-stock="10"
+                         >
+                    <img class="product-photo" src="/assets/images/nori.webp" alt="Nori cat plushie"
+                         width="512" height="512" loading="lazy" decoding="async">
+                    <div class="product-info">
+                        <p class="product-category">Cuddle Cats</p>
+                        <h2>Nori</h2>
+                        <p class="product-description">A charcoal cuddle cat with embroidered whiskers, a pale chest, and an easy-to-hug 25 cm shape.</p>
+                        <div class="product-footer">
+                            <p class="product-price">Rs. 2,390.00</p>
+                            <button class="button primary" type="button" data-add-to-cart
+                                    aria-label="Add to cart: Nori">
+                                Add to cart                            </button>
+                        </div>
+                    </div>
+                </article>
+                            <article class="card product-card" data-shop-product
+                         data-product-id="10"
+                         data-name="Toffee"
+                         data-category="3"
+                         data-price="2690.00"
+                         data-stock="15"
+                         >
+                    <img class="product-photo" src="/assets/images/toffee.webp" alt="Toffee cat plushie"
+                         width="512" height="512" loading="lazy" decoding="async">
+                    <div class="product-info">
+                        <p class="product-category">Sleepy Cats</p>
+                        <h2>Toffee</h2>
+                        <p class="product-description">A caramel tabby pillow with pointed ears, stitched whiskers, and a tail curled along its side. Toffee is 31 cm from nose to tail.</p>
+                        <div class="product-footer">
+                            <p class="product-price">Rs. 2,690.00</p>
+                            <button class="button primary" type="button" data-add-to-cart
+                                    aria-label="Add to cart: Toffee">
+                                Add to cart                            </button>
+                        </div>
+                    </div>
+                </article>
+                            <article class="card product-card" data-shop-product
+                         data-product-id="11"
+                         data-name="Miso"
+                         data-category="3"
+                         data-price="2450.00"
+                         data-stock="13"
+                         >
+                    <img class="product-photo" src="/assets/images/miso.webp" alt="Miso cat plushie"
+                         width="512" height="512" loading="lazy" decoding="async">
+                    <div class="product-info">
+                        <p class="product-category">Sleepy Cats</p>
+                        <h2>Miso</h2>
+                        <p class="product-description">A golden sleeping kitten with soft stitched stripes and paws tucked under its chin. Miso is 28 cm long.</p>
+                        <div class="product-footer">
+                            <p class="product-price">Rs. 2,450.00</p>
+                            <button class="button primary" type="button" data-add-to-cart
+                                    aria-label="Add to cart: Miso">
+                                Add to cart                            </button>
+                        </div>
+                    </div>
+                </article>
+                            <article class="card product-card" data-shop-product
+                         data-product-id="12"
+                         data-name="Button"
+                         data-category="3"
+                         data-price="2390.00"
+                         data-stock="22"
+                         >
+                    <img class="product-photo" src="/assets/images/button.webp" alt="Button cat plushie"
+                         width="512" height="512" loading="lazy" decoding="async">
+                    <div class="product-info">
+                        <p class="product-category">Sleepy Cats</p>
+                        <h2>Button</h2>
+                        <p class="product-description">A sleepy lavender-grey cat with darker ears and a round face. Button is 27 cm long with paws tucked into a neat little loaf.</p>
+                        <div class="product-footer">
+                            <p class="product-price">Rs. 2,390.00</p>
+                            <button class="button primary" type="button" data-add-to-cart
+                                    aria-label="Add to cart: Button">
+                                Add to cart                            </button>
+                        </div>
+                    </div>
+                </article>
+                    </div>
+
+        <div class="panel shop-empty" data-shop-empty hidden>
+            <h2>No plushies found</h2>
+            <p>Try a different name or choose another category.</p>
+        </div>
+    </div>
+
+    <aside class="panel cart-panel" id="cart" aria-labelledby="cart-title" data-shop-cart>
+        <h2 id="cart-title">Your cart</h2>
+        <p class="muted" data-cart-empty>Your cart is waiting for a cuddle buddy.</p>
+        <ul class="cart-items" data-cart-items aria-label="Cart items"></ul>
+        <div class="cart-total">
+            <span>Subtotal</span>
+            <strong data-cart-total>Rs. 0.00</strong>
+        </div>
+        <div class="cart-actions">
+            <a class="button primary cart-checkout" href="/checkout.html" data-cart-checkout>Checkout</a>
+            <button class="text-button" type="button" data-cart-clear hidden>Clear cart</button>
+        </div>
+        <noscript><p class="muted no-js-note">Enable JavaScript to add plushies and check out.</p></noscript>
+    </aside>
+</section>
+
+    </main>
+    <footer class="site-footer">
+        <div class="container footer-main">
+            <div class="footer-brand">
+                <a class="brand" href="/index.html">Mochi <em>&amp;</em> Mittens</a>
+                <p>Soft cat plushies for shelves, naps, and small gifts.</p>
+            </div>
+            <nav aria-label="Footer navigation">
+                <h2>Explore</h2>
+                <a href="/shop.html">Shop plushies</a>
+                <a href="/about.html">About us</a>
+                <a href="/blog.html">The Journal</a>
+            </nav>
+            <div class="footer-contact">
+                <h2>Say hello</h2>
+                <p>E-9, Islamabad, Pakistan</p>
+                <a href="/contact.html">Send a message</a>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/explore/tags/catplushies/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                    <a href="https://www.pinterest.com/search/pins/?q=cat%20plushies" target="_blank" rel="noopener noreferrer">Pinterest</a>
+                </div>
+            </div>
+        </div>
+        <div class="container footer-bottom"><span>© 2026 Mochi &amp; Mittens</span><span>Islamabad, Pakistan</span></div>
+    </footer>
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const filters = document.querySelector('[data-shop-filters]');
+    filters.elements.q.value = (params.get('q') || '').slice(0, 80);
+    for (const name of ['category', 'sort']) {
+        const select = filters.elements[name];
+        if ([...select.options].some(option => option.value === params.get(name))) {
+            select.value = params.get(name);
+        }
+    }
+</script>
+</body>
+</html>

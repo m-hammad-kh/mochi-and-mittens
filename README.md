@@ -53,7 +53,14 @@ git push -u origin main
 
 If `origin` already exists, check its URL with `git remote -v` before pushing. Use environment variables for real database credentials. [GitHub's local project guide](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github)
 
-**Design preview on Vercel:** Make a static export in `public/` with `index.html`, assets, and sample product cards. Import the GitHub repository in Vercel, select **Other**, and set the output directory to `public`. The export is for browsing the design. [Vercel static output setup](https://vercel.com/kb/guide/why-is-my-deployed-project-giving-404)
+**Share the storefront on Vercel:** Import this repository with its default Root Directory. The checked-in `vercel.json` builds `dist/` from the exported HTML in `preview/` and the shared `assets/` folder. The preview supports browsing the catalog and Journal, using search and filters, and trying the cart. The XAMPP version handles sign-in, orders, the admin panel, and sending contact messages. [Vercel build settings](https://vercel.com/docs/builds/configure-a-build)
+
+To update the preview after changing pages or sample products, start the local XAMPP shop with the class database, then run these commands in the repository. Substitute your own local URL if it differs. Commit the updated HTML files in `preview/` and push to GitHub.
+
+```powershell
+node scripts/export-preview.mjs http://localhost/ict-ecommerce-groupX/
+node scripts/build-preview.mjs
+```
 
 **Full PHP shop on Vercel:** On a separate deployment branch, prepare a Dockerfile and Caddyfile for the **Container** preset with PHP, `pdo_mysql`, and `mbstring`. Keep the SQL and private includes outside the public document root. Import the schema into a hosted MySQL database, set the `MOCHI_DB_*` variables in Vercel, and configure shared PHP sessions. Push and import that branch, then test the full shopping flow on the deployment URL. This repository runs on XAMPP for the class demo. [Vercel PHP container guide](https://vercel.com/kb/guide/deploy-php-on-vercel-with-docker)
 

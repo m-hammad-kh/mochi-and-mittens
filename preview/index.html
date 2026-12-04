@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fff8f4">
+    <meta name="description" content="Mochi &amp; Mittens is a little shop for soft cat plushies, from pocket kittens to sleepy pillows.">
+    <title>Mochi &amp; Mittens | Cat plushies</title>
+    <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <script src="/assets/js/site.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="/index.html">
+                <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 14.5 5 6.8l7 4a15 15 0 0 1 8 0l7-4-.5 7.7a8.2 8.2 0 0 1 1 3.9c0 5.1-5 8.4-11.5 8.4s-11.5-3.3-11.5-8.4a8.2 8.2 0 0 1 1-3.9Z"/><path d="M11.4 17.8v1.1m9.2-1.1v1.1M14.5 21q1.5 2 3 0m-11 1-3 .65m22-.65 3 .65"/></svg></span>
+                <span>Mochi <em>&amp;</em> Mittens</span>
+            </a>
+            <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+                                    <a href="/index.html" aria-current="page">Home</a>
+                                    <a href="/shop.html">Shop</a>
+                                    <a href="/about.html">About</a>
+                                    <a href="/blog.html">Journal</a>
+                                    <a href="/contact.html">Contact</a>
+            </nav>
+            <div class="header-actions">
+                <a class="bag-link" href="/shop.html#cart">
+                    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1 12H4zM9 10V6a3 3 0 0 1 6 0v4"/></svg>
+                    <span>Cart</span><span data-cart-count>0</span>
+                </a>
+                <button class="menu-toggle" type="button" data-menu-toggle aria-controls="main-nav" aria-expanded="false" aria-label="Toggle menu">
+                    <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+    <div class="sr-only" data-cart-status role="status"></div>
+    <main id="main">
+        <section class="home-hero" data-slider aria-label="Featured collections">
+    <div class="container hero-inner">
+        <div class="hero-slide" data-slide>
+            <div class="hero-copy">
+                <p class="eyebrow">Soft cat plushies</p>
+                <h1>Small paws.<em>Big hugs.</em></h1>
+                <p>Pocket kittens, plump cuddle cats, and sleepy pillows. Find a soft friend to keep close.</p>
+                <a class="button primary" href="/shop.html">Shop the plushies</a>
+            </div>
+            <div class="hero-art">
+                <img src="/assets/images/hero.webp" alt="Ivory, lilac and orange cat plushies on a soft pink blanket" fetchpriority="high">
+            </div>
+        </div>
+        <div class="hero-slide" data-slide hidden>
+            <div class="hero-copy">
+                <p class="eyebrow">The Sleepy Cats collection</p>
+                <h2>Paws tucked.<em>Nap ready.</em></h2>
+                <p>Meet the quietest little cats in the shop, from curled-up Cloud to floppy Toffee.</p>
+                <a class="button primary" href="/shop.html?category=3">Meet the sleepy cats</a>
+            </div>
+            <div class="hero-art">
+                <img src="/assets/images/naps.webp" alt="Ivory sleeping cat plush resting on blush bedding" loading="lazy">
+            </div>
+        </div>
+        <div class="hero-slide" data-slide hidden>
+            <div class="hero-copy">
+                <p class="eyebrow">Little gifts</p>
+                <h2>A tiny cat.<em>A big smile.</em></h2>
+                <p>Pick a plush for a friend, tuck in a note, and make an ordinary day a little softer.</p>
+                <a class="button primary" href="/shop.html">Browse gifts</a>
+            </div>
+            <div class="hero-art">
+                <img src="/assets/images/gifting.webp" alt="Ivory cat plush peeking out of a pink gift bag" loading="lazy">
+            </div>
+        </div>
+        <div class="slide-controls" aria-label="Slideshow controls">
+            <button type="button" class="slide-arrow" data-slide-prev aria-label="Previous slide"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+            <button type="button" class="slide-dot" data-slide-to="0" aria-label="Show slide 1" aria-current="true"></button>
+            <button type="button" class="slide-dot" data-slide-to="1" aria-label="Show slide 2" aria-current="false"></button>
+            <button type="button" class="slide-dot" data-slide-to="2" aria-label="Show slide 3" aria-current="false"></button>
+            <button type="button" class="slide-arrow" data-slide-next aria-label="Next slide"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+            <span class="sr-only" data-slider-status aria-live="polite"></span>
+        </div>
+    </div>
+</section>
+
+<section class="container section-space" aria-labelledby="featured-title">
+    <div class="section-heading">
+        <div><h2 id="featured-title">Meet the favorites</h2><p>Four very good cats, ready to make themselves at home.</p></div>
+        <a class="text-link" href="/shop.html">See all plushies</a>
+    </div>
+    <div class="featured-grid">
+                    <article class="featured-card">
+                <a class="featured-photo" href="/shop.html?q=Mochi">
+                    <img src="/assets/images/mochi.webp" alt="Mochi cat plush" width="420" height="420" loading="lazy">
+                </a>
+                <div class="featured-info">
+                    <h3><a href="/shop.html?q=Mochi">Mochi</a></h3>
+                    <p>Rs. 1,490.00</p>
+                </div>
+            </article>
+                    <article class="featured-card">
+                <a class="featured-photo" href="/shop.html?q=Cinnamon">
+                    <img src="/assets/images/cinnamon.webp" alt="Cinnamon cat plush" width="420" height="420" loading="lazy">
+                </a>
+                <div class="featured-info">
+                    <h3><a href="/shop.html?q=Cinnamon">Cinnamon</a></h3>
+                    <p>Rs. 1,590.00</p>
+                </div>
+            </article>
+                    <article class="featured-card">
+                <a class="featured-photo" href="/shop.html?q=Mittens">
+                    <img src="/assets/images/mittens.webp" alt="Mittens cat plush" width="420" height="420" loading="lazy">
+                </a>
+                <div class="featured-info">
+                    <h3><a href="/shop.html?q=Mittens">Mittens</a></h3>
+                    <p>Rs. 2,290.00</p>
+                </div>
+            </article>
+                    <article class="featured-card">
+                <a class="featured-photo" href="/shop.html?q=Cloud">
+                    <img src="/assets/images/cloud.webp" alt="Cloud cat plush" width="420" height="420" loading="lazy">
+                </a>
+                <div class="featured-info">
+                    <h3><a href="/shop.html?q=Cloud">Cloud</a></h3>
+                    <p>Rs. 2,590.00</p>
+                </div>
+            </article>
+            </div>
+</section>
+
+<section class="container section-space" aria-labelledby="collections-title">
+    <div class="section-heading"><div><h2 id="collections-title">Find your kind of cozy</h2><p>Little, cuddly, or ready for a nap.</p></div></div>
+    <div class="collection-grid">
+                                                    <a class="collection-card" href="/shop.html?category=1">
+                    <img src="/assets/images/mochi.webp" alt="" width="420" height="420" loading="lazy">
+                    <span><strong>Pocket Kittens</strong><span>Tiny friends for desks and tote bags.</span></span>
+                </a>
+                                                                <a class="collection-card" href="/shop.html?category=2">
+                    <img src="/assets/images/mittens.webp" alt="" width="420" height="420" loading="lazy">
+                    <span><strong>Cuddle Cats</strong><span>Round, soft plushies made for cuddling.</span></span>
+                </a>
+                                                                <a class="collection-card" href="/shop.html?category=3">
+                    <img src="/assets/images/cloud.webp" alt="" width="420" height="420" loading="lazy">
+                    <span><strong>Sleepy Cats</strong><span>Floppy pillow cats for slow afternoons.</span></span>
+                </a>
+                        </div>
+</section>
+
+<section class="container section-space">
+    <div class="home-note">
+        <img src="/assets/images/gifting.webp" alt="A tiny ivory cat plush in a pink gift bag" width="480" height="480" loading="lazy">
+        <div><p class="eyebrow">The Journal</p><h2>A little more cozy</h2><p>Read about keeping your plush soft, picking a gift, and making a small corner of the room feel like yours.</p>
+            <a class="button secondary" href="/blog.html">Read the Journal</a>
+        </div>
+    </div>
+</section>
+    </main>
+    <footer class="site-footer">
+        <div class="container footer-main">
+            <div class="footer-brand">
+                <a class="brand" href="/index.html">Mochi <em>&amp;</em> Mittens</a>
+                <p>Soft cat plushies for shelves, naps, and small gifts.</p>
+            </div>
+            <nav aria-label="Footer navigation">
+                <h2>Explore</h2>
+                <a href="/shop.html">Shop plushies</a>
+                <a href="/about.html">About us</a>
+                <a href="/blog.html">The Journal</a>
+            </nav>
+            <div class="footer-contact">
+                <h2>Say hello</h2>
+                <p>E-9, Islamabad, Pakistan</p>
+                <a href="/contact.html">Send a message</a>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/explore/tags/catplushies/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                    <a href="https://www.pinterest.com/search/pins/?q=cat%20plushies" target="_blank" rel="noopener noreferrer">Pinterest</a>
+                </div>
+            </div>
+        </div>
+        <div class="container footer-bottom"><span>© 2026 Mochi &amp; Mittens</span><span>Islamabad, Pakistan</span></div>
+    </footer>
+</body>
+</html>
