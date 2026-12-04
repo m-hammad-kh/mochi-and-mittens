@@ -21,4 +21,6 @@ Checked on 4 December 2026 with Apache Friends XAMPP on Windows, PHP 8.2, and it
 | Admin catalog | Create, edit, and remove a temporary product | Catalog reflects each change | All three actions returned confirmation and the temporary product was removed | Pass |
 | Responsive layout | Check Home at 1440, 800, and 390 px browser widths | No horizontal page overflow and a working mobile menu | Layout stayed within the viewport and mobile navigation opened the chosen page | Pass |
 
-Screenshots are in [the README](../README.md#screenshots). Verification records were removed from the temporary database.
+After the code cleanup, the rendered HTML matched on 12 routes after ignoring whitespace and per-session form tokens. The stylesheet was byte-for-byte identical. In the browser, the slider, category filter, price sort, search, cart persistence, checkout, and contact form passed again. The new order and its items appeared for the ordering customer and the administrator. A second customer’s order history stayed empty.
+
+Screenshots are in [the README](../README.md#screenshots). The test order and contact message were removed from the temporary database, and the plushie stock was restored.

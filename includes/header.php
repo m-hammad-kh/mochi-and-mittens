@@ -4,6 +4,17 @@ require_once __DIR__ . '/bootstrap.php';
 $title = $title ?? 'Mochi & Mittens';
 $active = $active ?? '';
 $user = current_user();
+if ($user === null) {
+    $accountLabel = 'Sign in';
+    $accountPage = 'login.php';
+} elseif ($user['role'] === 'admin') {
+    $accountLabel = 'Admin';
+    $accountPage = 'admin.php';
+} else {
+    $accountLabel = 'My orders';
+    $accountPage = 'orders.php';
+}
+$accountUrl = url($accountPage);
 $links = [
     'home' => ['Home', 'index.php'],
     'shop' => ['Shop', 'shop.php'],
@@ -36,15 +47,11 @@ $links = [
                 <?php foreach ($links as $key => [$label, $path]): ?>
                     <a href="<?= e(url($path)) ?>"<?= $active === $key ? ' aria-current="page"' : '' ?>><?= e($label) ?></a>
                 <?php endforeach; ?>
-                <?php if ($user): ?>
-                    <a class="mobile-account" href="<?= e(url($user['role'] === 'admin' ? 'admin.php' : 'orders.php')) ?>"><?= $user['role'] === 'admin' ? 'Admin' : 'My orders' ?></a>
-                <?php else: ?>
-                    <a class="mobile-account" href="<?= e(url('login.php')) ?>">Sign in</a>
-                <?php endif; ?>
+                <a class="mobile-account" href="<?= e($accountUrl) ?>"><?= e($accountLabel) ?></a>
             </nav>
             <div class="header-actions">
-                <a class="account-link" href="<?= e(url($user ? ($user['role'] === 'admin' ? 'admin.php' : 'orders.php') : 'login.php')) ?>">
-                    <?= $user ? ($user['role'] === 'admin' ? 'Admin' : 'My orders') : 'Sign in' ?>
+                <a class="account-link" href="<?= e($accountUrl) ?>">
+                    <?= e($accountLabel) ?>
                 </a>
                 <a class="bag-link" href="<?= e(url('shop.php#cart')) ?>">
                     <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1 12H4zM9 10V6a3 3 0 0 1 6 0v4"/></svg>

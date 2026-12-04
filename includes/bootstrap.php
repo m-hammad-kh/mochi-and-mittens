@@ -38,6 +38,26 @@ function price_label($price): string
     return 'Rs. ' . number_format((float) $price, 2);
 }
 
+function order_items_by_order(?int $userId = null): array
+{
+    $sql = 'SELECT i.order_id, i.quantity, i.price, p.name FROM order_items i
+            JOIN products p ON p.product_id = i.product_id';
+    $parameters = [];
+    if ($userId !== null) {
+        // Customer history only reads the signed-in customer's order items.
+        $sql .= ' JOIN orders o ON o.order_id = i.order_id WHERE o.user_id = ?';
+        $parameters[] = $userId;
+    }
+
+    $items = db()->prepare($sql . ' ORDER BY i.item_id');
+    $items->execute($parameters);
+    $grouped = [];
+    foreach ($items as $item) {
+        $grouped[$item['order_id']][] = $item;
+    }
+    return $grouped;
+}
+
 function redirect(string $path): void
 {
     header('Location: ' . url($path), true, 303);

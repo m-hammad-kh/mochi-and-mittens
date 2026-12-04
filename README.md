@@ -1,41 +1,32 @@
 # Mochi & Mittens
 
-Mochi & Mittens is a cat plushie shop with a browsable catalog, a shopping cart, customer accounts, and an admin area. It was built for Application of ICT using HTML, CSS, vanilla JavaScript, PHP, and MySQL.
+A cat plushie shop for Application of ICT. The frontend uses HTML, CSS, and vanilla JavaScript. PHP reads and saves MySQL data and manages sign-in sessions.
 
-## Run locally with XAMPP
+## Run it in XAMPP
 
-1. Copy this project folder into `C:\xampp\htdocs\` and name it `ict-ecommerce-groupX`. Use your assigned group number in place of `X` when known.
-2. Start **Apache** and **MySQL** in the XAMPP Control Panel.
-3. Open `http://localhost/phpmyadmin`, choose **Import**, and select [database/database.sql](database/database.sql). The script creates and seeds `groupX_store`. If you use `group4_store`, for example, change both the database creation and selection statements before importing, then set the matching PHP database name.
-4. Open `http://localhost/ict-ecommerce-groupX/` using the folder name from step 1.
+1. Copy the project into `C:\xampp\htdocs\ict-ecommerce-groupX\`. Check that `index.php`, `home-hero.html`, `assets`, and `database` are directly inside that folder. Replace `X` with your assigned group number when known.
+2. Start **Apache** and **MySQL** in XAMPP Control Panel. The default ports are Apache **80** and MySQL **3306**.
+3. Open [phpMyAdmin](http://localhost/phpmyadmin/), choose **Import**, and select [database/database.sql](database/database.sql). It creates `groupX_store` and adds the sample catalog, posts, and accounts.
+4. Open [the homepage](http://localhost/ict-ecommerce-groupX/). Use the actual folder name in the URL if you changed it.
 
-[includes/db_connect.php](includes/db_connect.php) defaults to the following local settings. Set the corresponding environment variable for the PHP process if your XAMPP configuration differs.
+If the site cannot connect, confirm that MySQL is running and that `groupX_store` appears in phpMyAdmin. [db_connect.php](includes/db_connect.php) uses `127.0.0.1:3306`, user `root`, and a blank password for local XAMPP. The `MOCHI_DB_HOST`, `MOCHI_DB_PORT`, `MOCHI_DB_NAME`, `MOCHI_DB_USER`, and `MOCHI_DB_PASSWORD` environment variables override those defaults. If you rename the database, change both the SQL database name and the PHP setting. The embedded Google Map needs internet access. [XAMPP Windows FAQ](https://www.apachefriends.org/faq_windows)
 
-| Setting | Default | Environment variable |
-| --- | --- | --- |
-| MySQL host | `127.0.0.1` | `MOCHI_DB_HOST` |
-| MySQL port | `3306` | `MOCHI_DB_PORT` |
-| Database | `groupX_store` | `MOCHI_DB_NAME` |
-| Database user | `root` | `MOCHI_DB_USER` |
-| Database password | Blank | `MOCHI_DB_PASSWORD` |
+## Files to start with
 
-The website and product images run locally. The Google Map on Contact needs internet access.
+| What you want to change | File |
+| --- | --- |
+| Home headline, hero photos, and slides | [home-hero.html](home-hero.html) |
+| About story and team | [about-story.html](about-story.html) and [the team list in about.php](about.php) |
+| Contact form fields, hours, and map | [contact-fields.html](contact-fields.html) and [contact-location.html](contact-location.html) |
+| Colors, spacing, and mobile layouts | [style.css](assets/css/style.css) |
+| Slider, menu, search, filters, and cart | [site.js](assets/js/site.js) |
+| Product grid and catalog query | [shop.php](shop.php) |
+| Server-side forms and order handling | [actions.php](actions.php) |
+| Database settings and sample data | [db_connect.php](includes/db_connect.php) and [database.sql](database/database.sql) |
 
-## Pages
+Start by editing a headline in `home-hero.html`, then refresh the Home page in XAMPP. The PHP page includes the HTML fragment, the browser applies the CSS, and JavaScript makes the slider interactive. Each other page has its own clearly named PHP entry file. Shared navigation and the footer are in `includes/`. Images and screenshots make up much of the file count and require no code edits.
 
-| Page | Route | What to try |
-| --- | --- | --- |
-| Home | `index.php` | Slide through collections and open a featured plush. |
-| About | `about.php` | Read the story, mission, and vision, and see the seven team slots. |
-| Shop | `shop.php` | Search, filter, sort, and change cart quantities. |
-| The Journal | `blog.php` | Open a story from the six database-backed entries. |
-| Contact | `contact.php` | Send a message and see the location and hours. |
-| Customer account | `register.php`, `login.php`, `checkout.php`, `orders.php` | Create an account, sign in, place an order, and review order history. |
-| Admin | `admin.php` | Sign in as an administrator to manage products and review orders and messages. |
-
-Checkout saves a cash-on-delivery order and updates MySQL stock. During the classroom demo it records the order locally without charging a payment method.
-
-## Classroom accounts
+## Classroom accounts and demo
 
 | Role | Email | Password |
 | --- | --- | --- |
@@ -43,37 +34,37 @@ Checkout saves a cash-on-delivery order and updates MySQL stock. During the clas
 | Customer | `hana@example.test` | `MochiCustomer!26` |
 | Customer | `ali@example.test` | `MittensCustomer!26` |
 
-## Classroom demo
+1. Use the homepage slider, then search or filter on Shop.
+2. Add a plushie, change its quantity, then try checkout while signed out. Sign in as a customer, place the cash-on-delivery order, and check **My orders**.
+3. Open a Journal post. On Contact, submit with a missing field, then send a valid sample message.
+4. Sign in as admin to see the order and message. Add, edit, then remove a temporary product.
 
-1. On Home, show the slider and use a collection link to open Shop with that category selected.
-2. On Shop, search for a plush, add it to the cart, and change its quantity. Show the header count and subtotal.
-3. Open checkout while signed out to show the sign-in requirement. Sign in with a customer account, enter or review the delivery address, then place the order and show the confirmation.
-4. Open any Journal story. On Contact, show what happens with an invalid phone number, then submit a valid sample message.
-5. Sign in as the administrator. Show the new order and contact message, then add, edit, and remove a temporary test product.
+Checkout records the order and updates stock in MySQL. It does not charge a payment method.
+
+## GitHub and Vercel
+
+Create an empty private GitHub repository named `ict-ecommerce-groupX`. Open a terminal in the original project folder. Commit any edits you make and use your own repository URL:
+
+```powershell
+git status
+git remote add origin https://github.com/YOUR-ACCOUNT/ict-ecommerce-groupX.git
+git push -u origin main
+```
+
+If `origin` already exists, check its URL with `git remote -v` before pushing. Use environment variables for real database credentials. [GitHub's local project guide](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github)
+
+**Design preview on Vercel:** Make a static export in `public/` with `index.html`, assets, and sample product cards. Import the GitHub repository in Vercel, select **Other**, and set the output directory to `public`. The export is for browsing the design. [Vercel static output setup](https://vercel.com/kb/guide/why-is-my-deployed-project-giving-404)
+
+**Full PHP shop on Vercel:** On a separate deployment branch, prepare a Dockerfile and Caddyfile for the **Container** preset with PHP, `pdo_mysql`, and `mbstring`. Keep the SQL and private includes outside the public document root. Import the schema into a hosted MySQL database, set the `MOCHI_DB_*` variables in Vercel, and configure shared PHP sessions. Push and import that branch, then test the full shopping flow on the deployment URL. This repository runs on XAMPP for the class demo. [Vercel PHP container guide](https://vercel.com/kb/guide/deploy-php-on-vercel-with-docker)
+
+## Team and submission
+
+The seven team slots are in [about.php](about.php). Add real names and team-approved photos once the group assigns roles. Use [the design guide](docs/design.md) for the sitemap, wireframes, ER diagram, and cart flow. [Verification notes](docs/testing.md) contain the observed test results.
+
+Invite all seven members and the instructor to the private GitHub repository. The rubric calls for at least ten meaningful commits per member, feature branches, and pull requests. The project lead submits `GroupX_ICT_Project.zip` with the report, slides, complete website folder, and SQL file, then adds the repository URL in Google Classroom. The assignment deadline is 21 December 2026 at 11:59 p.m. Pakistan time.
 
 ## Screenshots
 
 ![Desktop homepage](docs/screenshots/home-desktop.jpg)
 
-- [Desktop shop](docs/screenshots/shop-desktop.jpg)
-- [Mobile homepage](docs/screenshots/home-mobile.jpg)
-
-## Team and submission
-
-[includes/team.php](includes/team.php) has seven unassigned role slots. Add team-approved photos and real names after the group assigns roles.
-
-| Role slot | Main area |
-| --- | --- |
-| Project Lead & DevOps | Integration, repository, and XAMPP setup |
-| UI/UX Designer | Page layout, navigation, and responsive styles |
-| Front-end Developer | About and Contact |
-| JavaScript Developer | Shop, filters, and cart |
-| Back-end Developer | Accounts and checkout |
-| Database Administrator | SQL and admin area |
-| Content & QA Lead | Journal, testing, and presentation |
-
-The [design guide](docs/design.md) contains the sitemap, wireframes, ER diagram, table design, and cart flowchart. The [verification notes](docs/testing.md) record the XAMPP checks and observed results.
-
-For the course submission, create a private `ict-ecommerce-groupX` GitHub repository, invite the seven members and instructor, and record each person's own work from their own account. The guidelines call for at least ten meaningful commits per member, feature branches, and pull requests into `main`.
-
-The project lead submits `GroupX_ICT_Project.zip` in Google Classroom with `GroupX_Report.pdf`, `GroupX_Presentation.pptx`, the website folder, and `database/database.sql`. Add the private repository link in the submission comment. The proposal, final report, slide deck, and individual viva reflect the team's actual work. The assignment gives a deadline of 21 December 2026 at 11:59 p.m. Pakistan time.
+[Desktop shop](docs/screenshots/shop-desktop.jpg) · [Mobile homepage](docs/screenshots/home-mobile.jpg)

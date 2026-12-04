@@ -5,16 +5,7 @@ $user = require_user('orders.php');
 $statement = db()->prepare('SELECT order_id, order_date, total_amount, address, status FROM orders WHERE user_id = ? ORDER BY order_id DESC');
 $statement->execute([$user['user_id']]);
 $orders = $statement->fetchAll();
-$lines = db()->prepare(
-    'SELECT i.order_id, i.quantity, i.price, p.name FROM order_items i
-     JOIN orders o ON o.order_id = i.order_id JOIN products p ON p.product_id = i.product_id
-     WHERE o.user_id = ? ORDER BY i.item_id'
-);
-$lines->execute([$user['user_id']]);
-$linesByOrder = [];
-foreach ($lines as $line) {
-    $linesByOrder[$line['order_id']][] = $line;
-}
+$linesByOrder = $orders ? order_items_by_order((int) $user['user_id']) : [];
 $clearCart = !empty($_SESSION['clear_cart']);
 unset($_SESSION['clear_cart']);
 

@@ -21,13 +21,7 @@ $orders = $connection->query(
     'SELECT o.order_id, o.order_date, o.total_amount, o.address, o.status, u.name, u.email
      FROM orders o JOIN users u ON u.user_id = o.user_id ORDER BY o.order_id DESC'
 )->fetchAll();
-$linesByOrder = [];
-foreach ($connection->query(
-    'SELECT i.order_id, i.quantity, i.price, p.name FROM order_items i
-     JOIN products p ON p.product_id = i.product_id ORDER BY i.item_id'
-) as $line) {
-    $linesByOrder[$line['order_id']][] = $line;
-}
+$linesByOrder = $orders ? order_items_by_order() : [];
 $messages = $connection->query('SELECT * FROM messages ORDER BY message_id DESC')->fetchAll();
 
 $title = 'Store admin';

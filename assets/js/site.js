@@ -46,8 +46,13 @@
 
   function productRecord(id, name, price, stock) {
     const available = Number(stock);
-    return { id: String(id), name, price: Math.round(Number(price) * 100), stock: available,
-      limit: Math.min(available, maxQuantity) };
+    return {
+      id: String(id),
+      name,
+      price: Math.round(Number(price) * 100),
+      stock: available,
+      limit: Math.min(available, maxQuantity)
+    };
   }
 
   // Use the current page's catalog to review availability and calculate subtotals.
@@ -140,37 +145,42 @@
 
     const filters = shop.querySelector("[data-shop-filters]");
     const grid = shop.querySelector("[data-product-grid]");
-    const cards = Array.from(grid.querySelectorAll("[data-shop-product]"));
-    const items = new Map();
-    const searchFields = new Map();
+    const results = shop.querySelector("[data-shop-results]");
+    const noResults = shop.querySelector("[data-shop-empty]");
     const addFeedback = new WeakMap();
-    cards.forEach((card) => {
-      const { productId, name, price, stock } = card.dataset;
-      items.set(productId, productRecord(productId, name, price, stock));
+    const listings = Array.from(grid.querySelectorAll("[data-shop-product]"), (card) => {
+      const { productId, name, price, stock, category } = card.dataset;
       const categoryText = card.querySelector(".product-category").textContent;
       const description = card.querySelector(".product-description").textContent;
-      searchFields.set(card, `${name} ${categoryText} ${description}`.toLocaleLowerCase());
+      return {
+        card,
+        category,
+        searchText: `${name} ${categoryText} ${description}`.toLocaleLowerCase(),
+        product: productRecord(productId, name, price, stock)
+      };
     });
+    // Keep the catalog order separate from the lookup used by cart buttons.
+    const items = new Map(listings.map(({ product }) => [product.id, product]));
 
     function filterProducts() {
       const query = filters.elements.q.value.trim().toLocaleLowerCase();
       const category = filters.elements.category.value;
       const sorter = filters.elements.sort.value;
-      const ordered = cards.slice();
+      const ordered = listings.slice();
 
-      if (sorter === "price-low") ordered.sort((a, b) => Number(a.dataset.price) - Number(b.dataset.price));
-      if (sorter === "price-high") ordered.sort((a, b) => Number(b.dataset.price) - Number(a.dataset.price));
-      if (sorter === "name") ordered.sort((a, b) => a.dataset.name.localeCompare(b.dataset.name));
+      if (sorter === "price-low") ordered.sort((a, b) => a.product.price - b.product.price);
+      if (sorter === "price-high") ordered.sort((a, b) => b.product.price - a.product.price);
+      if (sorter === "name") ordered.sort((a, b) => a.product.name.localeCompare(b.product.name));
 
       let count = 0;
-      ordered.forEach((card) => {
-        const matches = (!category || card.dataset.category === category) && searchFields.get(card).includes(query);
+      for (const { card, category: listingCategory, searchText } of ordered) {
+        const matches = (!category || listingCategory === category) && searchText.includes(query);
         card.hidden = !matches;
         if (matches) count++;
-      });
-      grid.append(...ordered);
-      shop.querySelector("[data-shop-results]").textContent = `${count} ${count === 1 ? "plushie" : "plushies"}`;
-      shop.querySelector("[data-shop-empty]").hidden = count > 0;
+      }
+      grid.append(...ordered.map(({ card }) => card));
+      results.textContent = `${count} ${count === 1 ? "plushie" : "plushies"}`;
+      noResults.hidden = count > 0;
     }
 
     filters.addEventListener("input", filterProducts);
@@ -192,14 +202,17 @@
     const list = panel.querySelector("[data-cart-items]");
     const checkout = panel.querySelector("[data-cart-checkout]");
     const clear = panel.querySelector("[data-cart-clear]");
+    const empty = panel.querySelector("[data-cart-empty]");
+    const total = panel.querySelector("[data-cart-total]");
 
     function refreshShop(cart) {
       const lines = cartLines(cart, items);
+      const hasItems = lines.length > 0;
       list.replaceChildren(...lines.map(renderCartLine));
-      panel.querySelector("[data-cart-empty]").hidden = lines.length > 0;
-      panel.querySelector("[data-cart-total]").textContent = money(totalFor(lines));
-      clear.hidden = lines.length === 0;
-      checkout.setAttribute("aria-disabled", String(lines.length === 0));
+      empty.hidden = hasItems;
+      total.textContent = money(totalFor(lines));
+      clear.hidden = !hasItems;
+      checkout.setAttribute("aria-disabled", String(!hasItems));
     }
 
     grid.addEventListener("click", (event) => {
@@ -259,6 +272,7 @@
     const summary = document.querySelector("#checkout-summary");
     const source = document.querySelector("#checkout-products");
     if (!form || !field || !summary || !source) return null;
+    const submit = form.querySelector('[type="submit"]');
 
     let products;
     try {
@@ -268,7 +282,7 @@
       }));
     } catch {
       summary.textContent = "We couldn't load the cart details. Return to the shop and try again.";
-      form.querySelector('[type="submit"]').disabled = true;
+      submit.disabled = true;
       return null;
     }
 
@@ -276,7 +290,7 @@
       const lines = cartLines(cart, products);
       const reviewedCart = Object.fromEntries(lines.map(({ id, quantity }) => [id, quantity]));
       field.value = JSON.stringify(reviewedCart);
-      form.querySelector('[type="submit"]').disabled = lines.length === 0;
+      submit.disabled = lines.length === 0;
 
       if (!lines.length) {
         summary.textContent = "Your cart is empty. Add a plushie from the shop to continue.";
@@ -354,12 +368,12 @@
 
       form.addEventListener("submit", (event) => {
         let firstInvalid;
-        Array.from(form.elements).forEach((field) => {
-          if (!field.willValidate) return;
+        for (const field of form.elements) {
+          if (!field.willValidate) continue;
           const problem = issueFor(field);
           showError(field, problem);
           if (problem && !firstInvalid) firstInvalid = field;
-        });
+        }
         if (firstInvalid) {
           event.preventDefault();
           firstInvalid.focus();
